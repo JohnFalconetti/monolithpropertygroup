@@ -47,12 +47,24 @@
   .navlinks{display:flex;gap:38px;align-items:center}
   .navlinks a{font-size:.9rem;color:var(--slate);transition:color .2s}
   .navlinks a:hover{color:var(--basalt)}
+  .drop{position:relative}
+  .drop summary{list-style:none;cursor:pointer;font-family:var(--body);font-size:.9rem;color:var(--slate);display:flex;align-items:center;gap:6px;transition:color .2s}
+  .drop summary::-webkit-details-marker{display:none}
+  .drop summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+  .drop[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+  .drop summary:hover,.drop[open] summary{color:var(--basalt)}
+  .drop-menu{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);min-width:240px;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 12px 32px rgba(25,27,29,.12);padding:8px;display:flex;flex-direction:column;z-index:60}
+  .navlinks .drop-menu a{display:block;padding:10px 14px;border-radius:3px;color:var(--ink);font-size:.92rem}
+  .navlinks .drop-menu a:hover{background:var(--limestone);color:var(--basalt)}
+  .drop-menu small{display:block;color:var(--slate);font-size:.78rem;margin-top:2px}
   .btn{font-family:var(--body);font-size:.88rem;font-weight:500;cursor:pointer;padding:12px 22px;border:none;border-radius:2px;transition:all .25s;display:inline-block}
   .btn-primary{background:var(--basalt);color:var(--paper)}
   .btn-primary:hover{background:var(--bronze)}
   .btn-ghost{background:transparent;color:var(--basalt);border:1px solid var(--basalt)}
   .btn-ghost:hover{background:var(--basalt);color:var(--paper)}
   .navcta{padding:11px 20px}
+  .cta-short{display:none}
+  .navlinks a.navcta,.navlinks a.navcta:hover{color:var(--paper)}
 
   .hero{position:relative;padding:96px 0 110px;overflow:hidden}
   .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative;z-index:3}
@@ -146,9 +158,14 @@
     .hero-grid,.about,.contact-grid{grid-template-columns:1fr}
     .monument{display:none}
     .steps,.cards,.split{grid-template-columns:1fr}
-    .navlinks a:not(.navcta){display:none}
+    .navlinks > a:not(.navcta){display:none}
+    .navlinks{gap:14px}
+    .cta-long{display:none}.cta-short{display:inline}.navcta{white-space:nowrap}
+    .navcta{padding:10px 14px}
+    .drop-menu{left:auto;right:-90px;transform:none}
     .hero{padding:64px 0 72px}.sec{padding:72px 0}
   }
+  @media(max-width:400px){.brand{font-size:1.15rem;letter-spacing:.14em}.navlinks{gap:10px}.navcta{padding:9px 12px;font-size:.82rem;white-space:nowrap}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
 
@@ -163,11 +180,19 @@
     <nav>
       <div class="brand">MONO<span>L</span>ITH</div>
       <div class="navlinks">
+        <details class="drop">
+          <summary>Situations</summary>
+          <div class="drop-menu">
+            <a href="pre-foreclosure.html">Pre-foreclosure<small>Received a foreclosure notice</small></a>
+            <a href="tax-delinquent.html">Behind on property taxes<small>Past-due tax bills</small></a>
+            <a href="vacant-house.html">Vacant house<small>Sitting empty, any condition</small></a>
+          </div>
+        </details>
         <a href="#how">How it works</a>
         <a href="#why">Why us</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
-        <a href="get-offer.html" class="btn btn-primary navcta">Request a cash offer</a>
+        <a href="get-offer.html" class="btn btn-primary navcta"><span class="cta-long">Request a cash offer</span><span class="cta-short">Get an offer</span></a>
       </div>
     </nav>
   </div>
@@ -331,6 +356,8 @@
         <a href="#investors">Investors</a>
         <a href="#contact">Contact</a>
         <a href="pre-foreclosure.html">Pre-foreclosure</a>
+        <a href="tax-delinquent.html">Behind on taxes</a>
+        <a href="vacant-house.html">Vacant house</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
       </div>
@@ -345,5 +372,6 @@
   document.getElementById('yr').textContent=new Date().getFullYear();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "92eea86c7aaa48b6af8884982e4ddb52"}'></script>
+<script>document.addEventListener("click",e=>{document.querySelectorAll("details.drop[open]").forEach(d=>{if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll("details.drop[open]").forEach(d=>d.removeAttribute("open"))});</script>
 </body>
 </html>
