@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Monolith Property Group | First Coast Home Acquisitions</title>
-<meta name="description" content="Monolith Property Group is a private real estate investment firm acquiring homes for cash across Florida's First Coast. Fair cash offers, any condition, no commissions or closing costs, and closing on your timeline.">
+<title>Sell Your House As-Is in Jacksonville | Monolith Property Group</title>
+<meta name="description" content="Get a no-obligation cash offer on your Jacksonville or First Coast house. Any condition, no repairs, no commissions or closing costs, and you choose the closing date.">
 <link rel="canonical" href="https://monolithpropertygroup.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Monolith Property Group">
-<meta property="og:title" content="Monolith Property Group | First Coast Home Acquisitions">
-<meta property="og:description" content="Monolith Property Group is a private real estate investment firm acquiring homes for cash across Florida's First Coast. Fair cash offers, any condition, no commissions or closing costs, and closing on your timeline.">
+<meta property="og:title" content="Sell Your House As-Is in Jacksonville | Monolith Property Group">
+<meta property="og:description" content="Get a no-obligation cash offer on your Jacksonville or First Coast house. Any condition, no repairs, no commissions or closing costs, and you choose the closing date.">
 <meta property="og:url" content="https://monolithpropertygroup.com/">
 <meta property="og:image" content="https://monolithpropertygroup.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Monolith Property Group | First Coast Home Acquisitions">
-<meta name="twitter:description" content="Monolith Property Group is a private real estate investment firm acquiring homes for cash across Florida's First Coast. Fair cash offers, any condition, no commissions or closing costs, and closing on your timeline.">
+<meta name="twitter:title" content="Sell Your House As-Is in Jacksonville | Monolith Property Group">
+<meta name="twitter:description" content="Get a no-obligation cash offer on your Jacksonville or First Coast house. Any condition, no repairs, no commissions or closing costs, and you choose the closing date.">
 <meta name="twitter:image" content="https://monolithpropertygroup.com/og-image.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -65,6 +65,11 @@
   .navcta{padding:11px 20px}
   .cta-short{display:none}
   .navlinks a.navcta,.navlinks a.navcta:hover{color:var(--paper)}
+
+  .navcall,.navlinks .drop-menu a.m-only{display:none}
+  /* Bronze tuned per background so small text stays readable */
+  .band{--bronze:#c49a5e}
+  .panel:not(.dark),.bioframe,#contact{--bronze:#785b2e}
 
   .hero{position:relative;padding:96px 0 110px;overflow:hidden}
   .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative;z-index:3}
@@ -149,7 +154,7 @@
   .foot-links{display:flex;gap:34px;flex-wrap:wrap}
   .foot-links a{font-size:.9rem;color:#9aa0a5;transition:color .2s}
   .foot-links a:hover{color:var(--paper)}
-  .disclaimer{font-size:.78rem;color:#6a7075;margin-top:30px;max-width:70ch;line-height:1.7}
+  .disclaimer{font-size:.78rem;color:#9aa0a5;margin-top:30px;max-width:70ch;line-height:1.7}
 
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
@@ -158,14 +163,21 @@
     .hero-grid,.about,.contact-grid{grid-template-columns:1fr}
     .monument{display:none}
     .steps,.cards,.split{grid-template-columns:1fr}
-    .navlinks > a:not(.navcta){display:none}
+    .navlinks > a:not(.navcta):not(.navcall){display:none}
+    .navlinks > a.navcall{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--line);border-radius:2px;color:var(--basalt)}
+    .navlinks .drop-menu a.m-only{display:block}
+    .drop-menu .m-first{border-top:1px solid var(--line)}
     .navlinks{gap:14px}
     .cta-long{display:none}.cta-short{display:inline}.navcta{white-space:nowrap}
     .navcta{padding:10px 14px}
-    .drop-menu{left:auto;right:-90px;transform:none}
+    .drop{position:static}
+    .drop-menu{top:calc(100% + 8px);left:auto;right:28px;transform:none;max-height:calc(100vh - 100px);overflow-y:auto}
+    .split > *{min-width:0}.split p a{overflow-wrap:anywhere}
     .hero{padding:64px 0 72px}.sec{padding:72px 0}
   }
-  @media(max-width:400px){.brand{font-size:1.15rem;letter-spacing:.14em}.navlinks{gap:10px}.navcta{padding:9px 12px;font-size:.82rem;white-space:nowrap}}
+  @media(max-width:385px){.navlinks > a.navcall{display:none}}
+  @media(max-width:400px){.panel{padding:36px 24px}header .wrap{padding:0 18px}.drop-menu{right:18px}.brand{font-size:1.15rem;letter-spacing:.14em}.navlinks{gap:10px}.navcta{padding:9px 12px;font-size:.82rem;white-space:nowrap}}
+  @media(max-width:350px){.brand{font-size:1rem}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
 
@@ -181,17 +193,23 @@
       <div class="brand">MONO<span>L</span>ITH</div>
       <div class="navlinks">
         <details class="drop">
-          <summary>Situations</summary>
+          <summary><span class="cta-long">Situations</span><span class="cta-short">Menu</span></summary>
           <div class="drop-menu">
             <a href="pre-foreclosure.html">Pre-foreclosure<small>Received a foreclosure notice</small></a>
             <a href="tax-delinquent.html">Behind on property taxes<small>Past-due tax bills</small></a>
             <a href="vacant-house.html">Vacant house<small>Sitting empty, any condition</small></a>
+            <a href="#how" class="m-only m-first">How it works</a>
+            <a href="#why" class="m-only">Why us</a>
+            <a href="#about" class="m-only">About</a>
+            <a href="#contact" class="m-only">Contact</a>
+            <a href="tel:+19045154946" class="m-only">Call (904) 515-4946</a>
           </div>
         </details>
         <a href="#how">How it works</a>
         <a href="#why">Why us</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
+        <a href="tel:+19045154946" class="navcall" aria-label="Call (904) 515-4946"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
         <a href="get-offer.html" class="btn btn-primary navcta"><span class="cta-long">Request a cash offer</span><span class="cta-short">Get an offer</span></a>
       </div>
     </nav>
@@ -372,6 +390,6 @@
   document.getElementById('yr').textContent=new Date().getFullYear();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "92eea86c7aaa48b6af8884982e4ddb52"}'></script>
-<script>document.addEventListener("click",e=>{document.querySelectorAll("details.drop[open]").forEach(d=>{if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll("details.drop[open]").forEach(d=>d.removeAttribute("open"))});</script>
+<script>document.addEventListener("click",e=>{document.querySelectorAll("details.drop[open]").forEach(d=>{if(!d.contains(e.target))d.removeAttribute("open")})});document.querySelectorAll(".drop-menu a").forEach(a=>a.addEventListener("click",()=>a.closest("details").removeAttribute("open")));document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll("details.drop[open]").forEach(d=>d.removeAttribute("open"))});</script>
 </body>
 </html>
